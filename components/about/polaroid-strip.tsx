@@ -1,22 +1,53 @@
 "use client";
 
 import { motion, useMotionValue, useSpring, useTransform } from "motion/react";
+import Image from "next/image";
 import { useRef, useSyncExternalStore, type ReactNode } from "react";
-
-import { DottedPattern } from "@/components/ui/dotted-pattern";
 
 type Polaroid = {
   id: string;
   rotate: number;
+  src: string;
+  alt: string;
 };
 
 const PHOTOS: Polaroid[] = [
-  { id: "a", rotate: -8 },
-  { id: "b", rotate: 6 },
-  { id: "c", rotate: -4 },
-  { id: "d", rotate: 7 },
-  { id: "e", rotate: -6 },
-  { id: "f", rotate: 5 },
+  {
+    id: "a",
+    rotate: -8,
+    src: "https://chwjmwuqdbcmgnascxfg.supabase.co/storage/v1/object/sign/just%20me/Rectangle%2041.webp?token=eyJraWQiOiIwOGQ0ZmUxMi1lYmVhLTQwMTUtODg1NS1hMjQ1NjEyYjU5NzkiLCJhbGciOiJIUzI1NiJ9.eyJ1cmwiOiJqdXN0IG1lL1JlY3RhbmdsZSA0MS53ZWJwIiwic2NvcGUiOiJkb3dubG9hZCIsImlhdCI6MTc5NjI4ODIwOCwiZXhwIjoyNDI3MDA4MjA4fQ.cuLlPz_DWClNtm3_M1LHq6f8SVxarfl1sNeEWhddc1A",
+    alt: "Polaroid photo 1",
+  },
+  {
+    id: "b",
+    rotate: 6,
+    src: "https://chwjmwuqdbcmgnascxfg.supabase.co/storage/v1/object/sign/just%20me/Rectangle%2042.webp?token=eyJraWQiOiIwOGQ0ZmUxMi1lYmVhLTQwMTUtODg1NS1hMjQ1NjEyYjU5NzkiLCJhbGciOiJIUzI1NiJ9.eyJ1cmwiOiJqdXN0IG1lL1JlY3RhbmdsZSA0Mi53ZWJwIiwic2NvcGUiOiJkb3dubG9hZCIsImlhdCI6MTc5NjI4ODIyMCwiZXhwIjoyNDI3MDA4MjIwfQ.dIpgMcE6bSm4wdaRgIN6T4-RlRTmslwf80e4m9xtmNk",
+    alt: "Polaroid photo 2",
+  },
+  {
+    id: "c",
+    rotate: -4,
+    src: "https://chwjmwuqdbcmgnascxfg.supabase.co/storage/v1/object/sign/just%20me/Rectangle%2043.webp?token=eyJraWQiOiIwOGQ0ZmUxMi1lYmVhLTQwMTUtODg1NS1hMjQ1NjEyYjU5NzkiLCJhbGciOiJIUzI1NiJ9.eyJ1cmwiOiJqdXN0IG1lL1JlY3RhbmdsZSA0My53ZWJwIiwic2NvcGUiOiJkb3dubG9hZCIsImlhdCI6MTc5NjI4ODIzMywiZXhwIjoyNDI3MDA4MjMzfQ.HhP54pALcmINF7BnAOwIRPVS8plIaebSkRmdjdF9OCk",
+    alt: "Polaroid photo 3",
+  },
+  {
+    id: "d",
+    rotate: 7,
+    src: "https://chwjmwuqdbcmgnascxfg.supabase.co/storage/v1/object/sign/just%20me/Rectangle%2044.webp?token=eyJraWQiOiIwOGQ0ZmUxMi1lYmVhLTQwMTUtODg1NS1hMjQ1NjEyYjU5NzkiLCJhbGciOiJIUzI1NiJ9.eyJ1cmwiOiJqdXN0IG1lL1JlY3RhbmdsZSA0NC53ZWJwIiwic2NvcGUiOiJkb3dubG9hZCIsImlhdCI6MTc5NjI4ODI0NCwiZXhwIjoyNDI3MDA4MjQ0fQ.CljsM_vExi8mAGEQUCGyvfN70P2t4RXDiUI1vxY1GM8",
+    alt: "Polaroid photo 4",
+  },
+  {
+    id: "e",
+    rotate: -6,
+    src: "https://chwjmwuqdbcmgnascxfg.supabase.co/storage/v1/object/sign/just%20me/Rectangle%2045.webp?token=eyJraWQiOiIwOGQ0ZmUxMi1lYmVhLTQwMTUtODg1NS1hMjQ1NjEyYjU5NzkiLCJhbGciOiJIUzI1NiJ9.eyJ1cmwiOiJqdXN0IG1lL1JlY3RhbmdsZSA0NS53ZWJwIiwic2NvcGUiOiJkb3dubG9hZCIsImlhdCI6MTc5NjI4ODI1NSwiZXhwIjoyNDI3MDA4MjU1fQ.UpVbiMTiyAHsv8meo5fC-C_P0fsr1cmiT5cd0g2uFdQ",
+    alt: "Polaroid photo 5",
+  },
+  {
+    id: "f",
+    rotate: 5,
+    src: "https://chwjmwuqdbcmgnascxfg.supabase.co/storage/v1/object/sign/just%20me/Rectangle%2046.webp?token=eyJraWQiOiIwOGQ0ZmUxMi1lYmVhLTQwMTUtODg1NS1hMjQ1NjEyYjU5NzkiLCJhbGciOiJIUzI1NiJ9.eyJ1cmwiOiJqdXN0IG1lL1JlY3RhbmdsZSA0Ni53ZWJwIiwic2NvcGUiOiJkb3dubG9hZCIsImlhdCI6MTc5NjI4ODI2NSwiZXhwIjoyNDI3MDA4MjY1fQ.Ar6WgLPZKo90q0Dit2sURGl5n3egNQStS22rHlo3thU",
+    alt: "Polaroid photo 6",
+  },
 ];
 
 const EASE = [0.22, 1, 0.36, 1] as const;
@@ -74,7 +105,17 @@ function PolaroidCard({
       }}
       className="relative aspect-[3/4] w-[clamp(6rem,11vw,9rem)] shrink-0 overflow-hidden rounded-2xl border-6 border-neutral-300/40 bg-white p-1.5 dark:border-white/15 dark:bg-neutral-900"
     >
-      <DottedPattern className="relative h-full w-full overflow-hidden rounded-xl" />
+      <div className="relative h-full w-full overflow-hidden rounded-xl bg-neutral-100 dark:bg-neutral-800">
+        <Image
+          src={photo.src}
+          alt={photo.alt}
+          fill
+          sizes="(max-width: 768px) 96px, 144px"
+          className="object-cover"
+          draggable={false}
+          priority={index < 3}
+        />
+      </div>
     </motion.div>
   );
 }
